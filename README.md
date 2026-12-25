@@ -51,6 +51,14 @@ Building on Version 1.0, this upgrade moves from basic Arduino UNO Serial Monito
 
 ---
 
+
+
+https://github.com/user-attachments/assets/805c84dd-2c0b-495a-8edb-bdb42904970d
+
+
+
+
+
 ## 🔌 Connection Diagram
 
 ![ESP32 NEO-6M Connection Diagram](Connection_Diagram.png)
