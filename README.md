@@ -99,9 +99,10 @@ Tested outdoors on **25 Dec 2026** via the GeoLinker GPS Visualizer:
 ![GeoLinker Waypoints View 3](Esp32_Tracker_view3.png)
 
 
-![Mobile View 1](ESP32_GSM_Tracker_Mobileview1.jpg)
+### 📱 Mobile View
+![Mobile View 1](ESP32_GSM_Tracker_Mobileview1.png)
+![Mobile View 2](ESP32_GSM_Tracker_Mobileview2.png)
 
-![Mobile View 2](ESP32_GSM_Tracker_Mobileview2.jpg)
 
 ## 💡 Onboard LED Status Indicators (GPIO 2)
 
