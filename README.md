@@ -40,4 +40,77 @@ This is Version 1.0 of my GPS interfacing project using an **Arduino UNO and NEO
 - **Developed by:** Srijan Das
 
 ---
-*Note: This is the initial GPS-only implementation. Additional project versions and functionalities will be added later.*
+
+# 🚀 VERSION 2.0 — ESP32 + NEO-6M Live Cloud Tracker (GeoLinker)
+
+Building on Version 1.0, this upgrade moves from basic Arduino UNO Serial Monitor logging to **real-time cloud GPS tracking** using an **ESP32** and the **CircuitDigest Cloud GeoLinker** platform. It supports live map visualization, offline waypoint buffering, auto-reconnect, and onboard LED status feedback for outdoor field testing.
+
+---
+
+## 🔌 Connection Diagram
+
+![ESP32 NEO-6M Connection Diagram](Connection_Diagram.png)
+
+| NEO-6M GPS Pin | ESP32 Pin |
+| :--- | :--- |
+| **VCC** | `3.3V` / `5V` *(check module rating)* |
+| **GND** | `GND` |
+| **TX** | `GPIO 16 (RX)` |
+| **RX** | `GPIO 17 (TX)` |
+
+---
+
+## 📊 Outdoor Field Test Results (`ESP-32_Tracker`)
+
+Tested outdoors on **25 Dec 2026** via the GeoLinker GPS Visualizer:
+
+| Metric | Value |
+| :--- | :--- |
+| **Device ID** | `ESP-32_Tracker` |
+| **Total Distance** | 0.71 km |
+| **Duration** | 21 min |
+| **Waypoints Logged** | 104 pts |
+| **Average Speed** | 2.03 km/h |
+| **Max Speed** | 20.29 km/h |
+
+---
+
+## 🗺️ Live Dashboard & Route Snapshots
+
+### Route Overview
+![GeoLinker Route View 1](Esp32_Tracker_view1.png)
+
+### Area & Map Context
+![GeoLinker Map View 2](Esp32_Tracker_view2.png)
+
+### Zoomed Waypoint Tracking
+![GeoLinker Waypoints View 3](Esp32_Tracker_view3.png)
+
+---
+
+## 💡 Onboard LED Status Indicators (GPIO 2)
+
+Helpful for checking tracker status outdoors without a laptop:
+
+| LED Pattern | Meaning |
+| :--- | :--- |
+| **1 Quick Blink** | Location synced to GeoLinker Cloud |
+| **2 Blinks** | Wi-Fi offline — waypoint saved in offline buffer |
+| **3 Blinks** | GPS module error — check RX/TX wiring |
+| **4 Blinks (at boot)** | Initial Wi-Fi connection failed (offline mode active) |
+
+---
+
+## 🛠️ Quick Setup Guide
+
+1. Create a free account on [CircuitDigest Cloud (GeoLinker)](https://circuitdigest.cloud/geolinker) and generate your **API Key**.
+2. Install the **GeoLinker** library in Arduino IDE.
+3. Open the ESP32 `.ino` file from this repository and update `WIFI_SSID`, `WIFI_PASSWORD`, `API_KEY`, and `DEVICE_ID` inside the `Config` block.
+4. Upload to the ESP32, take the module outdoors under an open sky, wait for the GPS lock, and monitor your live route on the GeoLinker dashboard.
+
+---
+
+## 🎥 Reference & Credits
+* **Tutorial Video (Circuit Digest):** [https://youtu.be/vi_cIuxDpcA?si=TmHQ4P-eKOLoni6D]
+* Dedicated website link: [https://circuitdigest.com/microcontroller-projects/simple-gps-tracker-using-esp32-visualize-data-on-map?utm_source=youtube&utm_medium=social&utm_campaign=simple-gps-tracker-using-esp32-visualize-data-on-map&utm_content=description]
+* **Cloud Platform:** [CircuitDigest GeoLinker](https://circuitdigest.cloud/geolinker)
